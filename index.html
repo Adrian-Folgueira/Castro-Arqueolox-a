@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Castro Arqueoloxía</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #2b2b2b;
+        background: #f6f3ee;
+    }
+
+    header {
+        height: 100vh;
+        background: url('img/hero.jpg') center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 20px;
+        position: relative;
+    }
+
+    header::after {
+        content: "";
+        position: absolute;
+        top:0;left:0;
+        width:100%;height:100%;
+        background: rgba(0,0,0,0.5);
+    }
+
+    header div {
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin: 0;
+        letter-spacing: 2px;
+    }
+
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(30,30,30,0.85);
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 20px;
+        color: white;
+        z-index: 1000;
+    }
+
+    nav button {
+        background: none;
+        border: 1px solid white;
+        color: white;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+
+    section {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    h2 {
+        border-left: 4px solid #8b6b3d;
+        padding-left: 10px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        background: #2b2b2b;
+        color: white;
+    }
+
+    a {
+        color: #8b6b3d;
+        text-decoration: none;
+    }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>Castro Arqueoloxía</div>
+    <div>
+        <button onclick="toggleLang()">GL / ES</button>
+    </div>
+</nav>
+
+<header>
+    <div>
+        <h1>Castro Arqueoloxía</h1>
+        <p id="tagline">Arqueoloxía e xestión do patrimonio cultural</p>
+    </div>
+</header>
+
+<section id="about">
+    <h2 id="aboutTitle">Sobre nós</h2>
+    <p id="aboutText">
+        Castro Arqueoloxía ofrece servizos profesionais de arqueoloxía no noroeste peninsular,
+        especializados en intervencións arqueolóxicas, estudos técnicos e xestión do patrimonio cultural.
+    </p>
+</section>
+
+<section>
+    <h2 id="servicesTitle">Servizos / Servicios</h2>
+    <div class="grid">
+        <div class="card">Control arqueolóxico / arqueológico</div>
+        <div class="card">Sondeos valorativos</div>
+        <div class="card">Excavacións / Excavaciones</div>
+        <div class="card">Prospeccións / Prospecciones</div>
+        <div class="card">Estudos de materiais</div>
+        <div class="card">Informes técnicos</div>
+        <div class="card">Xestión do patrimonio cultural</div>
+    </div>
+</section>
+
+<section>
+    <h2 id="pubTitle">Publicacións / Publicaciones</h2>
+    <div class="card">
+        <p><strong>2024</strong> - Título do artigo / Título del artículo</p>
+        <a href="pubs/articulo1.pdf" target="_blank">Descargar PDF</a>
+    </div>
+    <br>
+    <div class="card">
+        <p><strong>2023</strong> - Outro artigo / Otro artículo</p>
+        <a href="pubs/articulo2.pdf" target="_blank">Descargar PDF</a>
+    </div>
+</section>
+
+<section>
+    <h2>Galería</h2>
+    <div class="grid">
+        <div class="card">Foto 1</div>
+        <div class="card">Foto 2</div>
+        <div class="card">Foto 3</div>
+        <div class="card">Foto 4</div>
+    </div>
+</section>
+
+<section>
+    <h2>Contacto</h2>
+    <p>Email: <a href="mailto:castroarqueoloxia@gmail.com">castroarqueoloxia@gmail.com</a></p>
+    <p>Tel: 636 386 201</p>
+    <p>Noroeste peninsular</p>
+</section>
+
+<footer>
+    © Castro Arqueoloxía
+</footer>
+
+<script>
+let lang = "gl";
+
+function toggleLang(){
+    lang = (lang === "gl") ? "es" : "gl";
+
+    document.getElementById("tagline").innerText =
+        lang === "gl"
+        ? "Arqueoloxía e xestión do patrimonio cultural"
+        : "Arqueología y gestión del patrimonio cultural";
+
+    document.getElementById("aboutTitle").innerText =
+        lang === "gl" ? "Sobre nós" : "Sobre nosotros";
+
+    document.getElementById("aboutText").innerText =
+        lang === "gl"
+        ? "Castro Arqueoloxía ofrece servizos profesionais de arqueoloxía no noroeste peninsular, especializados en intervencións arqueolóxicas, estudos técnicos e xestión do patrimonio cultural."
+        : "Castro Arqueología ofrece servicios profesionales de arqueología en el noroeste peninsular, especializados en intervenciones arqueológicas, estudios técnicos y gestión del patrimonio cultural.";
+
+    document.getElementById("servicesTitle").innerText =
+        lang === "gl" ? "Servizos" : "Servicios";
+
+    document.getElementById("pubTitle").innerText =
+        lang === "gl" ? "Publicacións" : "Publicaciones";
+}
+</script>
+
+</body>
+</html>
